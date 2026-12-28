@@ -65,10 +65,26 @@ test('model search accepts abbreviated names while keeping the full scale', () =
   assert.equal(rows[0].model, 'GPT-6.3 Astra');
   const html = context.renderComparisonMetric(currentMetric, rows);
   assert(html.includes('$8.71'));
-  assert(html.includes('17.4 分钟'));
+  assert(html.includes(rows[0].taskMinutes.toFixed(1) + ' 分钟'));
   assert(html.includes('width:93.8%'));
   assert(!html.includes('Claude Opus'));
   assert(context.renderComparisonMetric(currentMetric, []).includes('没有匹配'));
+});
+
+test('the current Astra configuration agrees across views, separately from the December 24 capture', () => {
+  const detail = data.metrics.find(m => m.id === 'gpt-6-3-astra');
+  const row = currentMetric.items.find(i => i.model === 'GPT-6.3 Astra');
+  const matching = detail.items.find(i => i.setting === row.setting);
+  assert.equal(detail.capturedAt, currentMetric.capturedAt);
+  assert.equal(detail.version, currentMetric.version);
+  assert.equal(matching.taskMinutes, row.taskMinutes);
+  assert.equal(matching.score, row.score);
+  const original = data.metrics.find(m => m.id === 'aa-5-1-1-2026-12-24');
+  const originalDetail = data.metrics.find(m => m.id === 'gpt-6-3-astra-2026-12-24');
+  assert.equal(original.capturedAt, '2026-12-24');
+  assert.equal(originalDetail.capturedAt, original.capturedAt);
+  assert.equal(original.items.find(i => i.model === 'GPT-6.3 Astra').taskMinutes, 17.4);
+  assert.equal(originalDetail.items.find(i => i.setting === 'persistent').taskMinutes, 31.6);
 });
 
 test('six reasoning settings use output tokens and time, with no invented costs', () => {
@@ -77,7 +93,7 @@ test('six reasoning settings use output tokens and time, with no invented costs'
   assert(metric.items.every(i => i.model === 'GPT-6.3 Astra'));
   const html = context.renderComparisonMetric(metric);
   assert(html.includes('52,600 tokens'));
-  assert(html.includes('31.6 分钟'));
+  assert(html.includes(metric.items.find(i => i.setting === 'persistent').taskMinutes.toFixed(1) + ' 分钟'));
   assert(!html.includes('$'));
   const row = { ...currentMetric.items[0], taskMinutes: null, taskCostUsd: null };
   const missing = context.renderComparisonMetric(currentMetric, [row]);

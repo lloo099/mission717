@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-label="同一模型的三组仿真成绩，横轴从零到百分之百。">
+  <rect width="760" height="348" fill="#12151a"/>
+  <g font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#edf1f6">
+  <text x="32" y="45" text-anchor="start" font-size="22" fill="#b3becb">仿真任务成功率</text>
+  <text x="728" y="45" text-anchor="end" font-size="21" fill="#b3becb">438 项任务 × 5 个运行环境</text>
+  <text x="34" y="108" text-anchor="start" font-size="22" fill="#e7eaf0">改写指令 ＋ 验收信息</text><rect x="283" y="87" width="319" height="23" rx="3" fill="#2a323d"/><rect x="283" y="87" width="252.87" height="23" rx="3" fill="#b6bfcd"/><text x="728" y="108" text-anchor="end" font-size="24" fill="#b6bfcd">79.27%</text>
+  <text x="34" y="175" text-anchor="start" font-size="22" fill="#e7eaf0">改写指令</text><rect x="283" y="154" width="319" height="23" rx="3" fill="#2a323d"/><rect x="283" y="154" width="254.34" height="23" rx="3" fill="#ff9a60"/><text x="728" y="175" text-anchor="end" font-size="24" fill="#ff9a60">79.73%</text>
+  <text x="34" y="242" text-anchor="start" font-size="22" fill="#e7eaf0">原始指令</text><rect x="283" y="221" width="319" height="23" rx="3" fill="#2a323d"/><rect x="283" y="221" width="217.69" height="23" rx="3" fill="#70d6c0"/><text x="728" y="242" text-anchor="end" font-size="24" fill="#70d6c0">68.24%</text>
+  <text x="32" y="305" text-anchor="start" font-size="22" fill="#b3becb">后两组均去掉了验收信息，成功率相差 11.49 个百分点。</text>
+  </g>
+</svg>

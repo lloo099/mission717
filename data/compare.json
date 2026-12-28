@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "default": "aa-5-1-1",
-  "note": "综合榜收录 24 款模型，可在顶部搜索模型或档位。",
+  "note": "综合榜收录 25 款模型，可在顶部搜索模型或档位。",
   "archive": {
     "url": "data/archive/compare-2026-10-26.json",
     "date": "2026-10-26",
@@ -11,11 +11,346 @@
   },
   "metrics": [
     {
-      "capturedAt": "2026-12-24",
+      "capturedAt": "2026-12-28",
       "evaluationDate": null,
       "publishedAt": null,
       "id": "aa-5-1-1",
-      "label": "综合能力 · AA v5.1.1",
+      "label": "综合能力 · AA v5.1.1 · 12/28",
+      "evidence": "independent",
+      "benchmark": "Artificial Analysis Intelligence Index",
+      "version": "5.1.1",
+      "evaluator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": true,
+      "harness": "AA 各子任务的官方实现",
+      "protocol": "涵盖知识工作、编程、科学和通用能力，共 9 项评测。指数按原榜取整。",
+      "budget": "每款模型选取一个配置，推理预算各异。费用按每任务美元计。AA 用输出量和近期输出速度估算各项任务耗时，再按评测权重汇总。",
+      "note": "新增 Ling 3.3 Flash，综合指数 41。AA 暂未公布每任务费用和耗时。",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "methodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "items": [
+        {
+          "model": "Claude Opus 5.6",
+          "setting": "max · Default Fallback",
+          "score": 65,
+          "taskMinutes": 26.5,
+          "taskCostUsd": 11.54,
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-6"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "setting": "max · Default Fallback",
+          "score": 62,
+          "taskMinutes": 51.6,
+          "taskCostUsd": 32.67,
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "max",
+          "score": 61,
+          "taskMinutes": 18.5,
+          "taskCostUsd": 8.71,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "setting": "xhigh",
+          "score": 59,
+          "taskMinutes": 20.8,
+          "taskCostUsd": 7.54,
+          "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-neon"
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "setting": "max · Default Fallback",
+          "score": 59,
+          "taskMinutes": 21.9,
+          "taskCostUsd": 7.96,
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "setting": "high",
+          "score": 55,
+          "taskMinutes": 28.6,
+          "taskCostUsd": 8.75,
+          "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-carbon"
+        },
+        {
+          "model": "Gemini Helium",
+          "setting": "xhigh",
+          "score": 55,
+          "taskMinutes": 12.1,
+          "taskCostUsd": 3.8,
+          "sourceUrl": "https://artificialanalysis.ai/models/gemini-helium"
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "setting": "max",
+          "score": 54,
+          "taskMinutes": 11.5,
+          "taskCostUsd": 1.14,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "setting": "xhigh",
+          "score": 51,
+          "taskMinutes": 14.1,
+          "taskCostUsd": 3.74,
+          "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "setting": "max",
+          "score": 47,
+          "taskMinutes": 17,
+          "taskCostUsd": 1.08,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra"
+        },
+        {
+          "model": "Muse Wonder Full",
+          "setting": "max",
+          "score": 46,
+          "taskMinutes": null,
+          "taskCostUsd": null,
+          "sourceUrl": "https://artificialanalysis.ai/models/muse-wonder-full"
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "setting": "max",
+          "score": 44,
+          "taskMinutes": null,
+          "taskCostUsd": 1.64,
+          "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+        },
+        {
+          "model": "MiniMax-M4",
+          "setting": "max",
+          "score": 43,
+          "taskMinutes": 34.2,
+          "taskCostUsd": 1.8,
+          "sourceUrl": "https://artificialanalysis.ai/models/minimax-m4"
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "setting": "max",
+          "score": 43,
+          "taskMinutes": 40.7,
+          "taskCostUsd": 4.55,
+          "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
+        },
+        {
+          "model": "Ling 3.3 Flash",
+          "setting": "来源未注明",
+          "score": 41,
+          "taskMinutes": null,
+          "taskCostUsd": null,
+          "sourceUrl": "https://artificialanalysis.ai/models/ling-3-3-flash"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "setting": "max",
+          "score": 40,
+          "taskMinutes": 22.9,
+          "taskCostUsd": 1.17,
+          "sourceUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+        },
+        {
+          "model": "Qwen4 Max",
+          "setting": "来源未注明",
+          "score": 39,
+          "taskMinutes": 24.5,
+          "taskCostUsd": 3.65,
+          "sourceUrl": "https://artificialanalysis.ai/models/qwen4-max"
+        },
+        {
+          "model": "GLM-5.4",
+          "setting": "max",
+          "score": 37,
+          "taskMinutes": 15.8,
+          "taskCostUsd": 6.57,
+          "sourceUrl": "https://artificialanalysis.ai/models/glm-5-4"
+        },
+        {
+          "model": "Mistral 5 Flash",
+          "setting": "max",
+          "score": 37,
+          "taskMinutes": 14.6,
+          "taskCostUsd": 0.97,
+          "sourceUrl": "https://artificialanalysis.ai/models/mistral-5-0-flash"
+        },
+        {
+          "model": "Step 5",
+          "setting": "来源未注明",
+          "score": 37,
+          "taskMinutes": 6.4,
+          "taskCostUsd": 1.9,
+          "sourceUrl": "https://artificialanalysis.ai/models/step-5"
+        },
+        {
+          "model": "Amazon Ergo",
+          "setting": "来源未注明",
+          "score": 35,
+          "taskMinutes": 9.9,
+          "taskCostUsd": 2.15,
+          "sourceUrl": "https://artificialanalysis.ai/models/amazon-ergo"
+        },
+        {
+          "model": "Grok 4.7",
+          "setting": "xhigh",
+          "score": 34,
+          "taskMinutes": 32.6,
+          "taskCostUsd": 16.07,
+          "sourceUrl": "https://artificialanalysis.ai/models/grok-4-7"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "setting": "max",
+          "score": 34,
+          "taskMinutes": 18.2,
+          "taskCostUsd": 2.28,
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-haiku-5-5"
+        },
+        {
+          "model": "MiMo-V2.6-Pro",
+          "setting": "来源未注明",
+          "score": 27,
+          "taskMinutes": 40.2,
+          "taskCostUsd": 0.32,
+          "sourceUrl": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
+        },
+        {
+          "model": "Qwen4-35B-A3B",
+          "setting": "xhigh",
+          "score": 24,
+          "taskMinutes": 49.2,
+          "taskCostUsd": 0.69,
+          "sourceUrl": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "capturedAt": "2026-12-28",
+      "evaluationDate": null,
+      "publishedAt": null,
+      "id": "gpt-6-3-astra",
+      "label": "GPT-6.3 Astra · 六档推理 · 12/28",
+      "evidence": "independent",
+      "benchmark": "Artificial Analysis Intelligence Index",
+      "version": "5.1.1",
+      "evaluator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": true,
+      "harness": "AA 各子任务的官方实现",
+      "protocol": "同一模型、同一套 AA 评测，按推理档位拆分。AA 按每任务输出量与近期输出速度估算耗时，再按评测权重汇总。",
+      "budget": "档位名称沿用 AA 的记录，可用选项随产品入口而异。",
+      "note": "max 与 persistent 取整后均为 61 分，每任务平均耗时分别约为 18.5 和 33.5 分钟。",
+      "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/",
+      "methodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "items": [
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "max",
+          "score": 61,
+          "taskMinutes": 18.5,
+          "taskOutputTokens": 52600,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "persistent",
+          "score": 61,
+          "taskMinutes": 33.5,
+          "taskOutputTokens": 94300,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "xhigh",
+          "score": 59,
+          "taskMinutes": 8.8,
+          "taskOutputTokens": 23900,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "high",
+          "score": 58,
+          "taskMinutes": 5.6,
+          "taskOutputTokens": 17100,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "medium",
+          "score": 54,
+          "taskMinutes": 3.3,
+          "taskOutputTokens": 9840,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "low",
+          "score": 39,
+          "taskMinutes": 1.4,
+          "taskOutputTokens": 3920,
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "capturedAt": "2026-12-24",
+      "evaluationDate": null,
+      "publishedAt": "2026-12-11",
+      "id": "openai-gpt-6-3-terminal",
+      "label": "终端任务 · GPT-6.3 发布报告",
+      "evidence": "vendor",
+      "benchmark": "Terminal-Bench",
+      "version": "4.1",
+      "evaluator": "OpenAI 发布表引用 AA 结果",
+      "unit": "%",
+      "comparable": false,
+      "harness": "Terminal-Bench 4.1（AA）",
+      "protocol": "按 OpenAI 发布 GPT-6.3 Astra 时的对照表摘录终端编程成绩，保留原表模型与顺序。",
+      "budget": "该表未逐行列出推理档位、工具版本和重复次数。",
+      "note": "发布时的 Claude 对照项是 Opus 5.5 和 Fable 5.2。终端任务成绩和综合指数采用不同量纲。",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "methodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "items": [
+        {
+          "model": "GPT-6.3 Astra",
+          "setting": "发布表未逐行列出",
+          "score": 67.3,
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "setting": "发布表未逐行列出",
+          "score": 65.8,
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "setting": "发布表未逐行列出",
+          "score": 65.8,
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "setting": "发布表未逐行列出",
+          "score": 61.2,
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "capturedAt": "2026-12-24",
+      "evaluationDate": null,
+      "publishedAt": null,
+      "id": "aa-5-1-1-2026-12-24",
+      "label": "历史综合能力 · AA v5.1.1 · 12/24",
       "evidence": "independent",
       "benchmark": "Artificial Analysis Intelligence Index",
       "version": "5.1.1",
@@ -227,8 +562,8 @@
       "capturedAt": "2026-12-24",
       "evaluationDate": null,
       "publishedAt": null,
-      "id": "gpt-6-3-astra",
-      "label": "GPT-6.3 Astra · 六档推理对比",
+      "id": "gpt-6-3-astra-2026-12-24",
+      "label": "历史 GPT-6.3 Astra · 六档推理 · 12/24",
       "evidence": "independent",
       "benchmark": "Artificial Analysis Intelligence Index",
       "version": "5.1.1",
@@ -289,51 +624,6 @@
           "taskMinutes": 1.3,
           "taskOutputTokens": 3920,
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra/"
-        }
-      ]
-    },
-    {
-      "capturedAt": "2026-12-24",
-      "evaluationDate": null,
-      "publishedAt": "2026-12-11",
-      "id": "openai-gpt-6-3-terminal",
-      "label": "终端任务 · GPT-6.3 发布报告",
-      "evidence": "vendor",
-      "benchmark": "Terminal-Bench",
-      "version": "4.1",
-      "evaluator": "OpenAI 发布表引用 AA 结果",
-      "unit": "%",
-      "comparable": false,
-      "harness": "Terminal-Bench 4.1（AA）",
-      "protocol": "按 OpenAI 发布 GPT-6.3 Astra 时的对照表摘录终端编程成绩，保留原表模型与顺序。",
-      "budget": "该表未逐行列出推理档位、工具版本和重复次数。",
-      "note": "发布时的 Claude 对照项是 Opus 5.5 和 Fable 5.2。终端任务成绩和综合指数采用不同量纲。",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "methodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "items": [
-        {
-          "model": "GPT-6.3 Astra",
-          "setting": "发布表未逐行列出",
-          "score": 67.3,
-          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
-        },
-        {
-          "model": "Claude Opus 5.5",
-          "setting": "发布表未逐行列出",
-          "score": 65.8,
-          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
-        },
-        {
-          "model": "Claude Fable 5.2",
-          "setting": "发布表未逐行列出",
-          "score": 65.8,
-          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
-        },
-        {
-          "model": "Gemini 4 Neon",
-          "setting": "发布表未逐行列出",
-          "score": 61.2,
-          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
         }
       ]
     },
@@ -783,6 +1073,11 @@
     }
   ],
   "pending": [
+    {
+      "model": "Tencent Hy4.1 flash",
+      "reason": "腾讯已发布模型权重。本期 AA 榜单中的 Hy4 Flash 属于上一版本，暂未查到 Hy4.1 flash 的同版综合指数。",
+      "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
     {
       "model": "GPT-Ada",
       "reason": "OpenAI 通过 Voyager 向合作伙伴提供。未在本期 AA v5.1.1 榜单核实到综合分，其他机构的分数单独看待。",

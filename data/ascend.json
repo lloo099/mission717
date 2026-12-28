@@ -1,6 +1,45 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "title": "vLLM 0.36.0 · 混合精度 KV 缓存与昇腾版本核对",
+      "org": "vLLM 社区",
+      "year": "2026-12-25",
+      "category": "inference",
+      "innovation": "上游为部分混合注意力模型加入新的缓存组合。全注意力层可用 NVFP4，滑动窗口层用 FP8。Hopper SM90 还可通过 FlashAttention 4 处理 FP8 KV。",
+      "summary": "发布说明列出 Qwen4 MoE 在 NVIDIA、AMD ROCm 和 Intel XPU 平台的支持情况。昇腾适配由 vLLM Ascend 单独发布，复现时需核对插件版本、模型名称和设备。",
+      "analysis": "固定权重精度、并发数和输出长度，逐步拉长输入。先核对实际加载的缓存格式，再记录峰值显存、首 token 延迟与长文本检索正确率。",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "tags": [
+        "vLLM",
+        "KV cache",
+        "inference",
+        "Qwen4"
+      ],
+      "confidence": "self-reported",
+      "source": "vLLM · 上游发布说明",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
+    {
+      "title": "vLLM Ascend 0.35.0rc1 · Qwen4 与混元的硬件适配范围",
+      "org": "vLLM Ascend 社区",
+      "year": "2026-12-22",
+      "category": "inference",
+      "innovation": "首个 0.35.0 候选版对齐同版本上游，列出 Qwen4-35B-A3B 在 A2、A3 和 950DT 上的不同量化配置。",
+      "summary": "Qwen4-35B-A3B 在 A2 和 A3 上使用 W4A8，950DT 使用 W4A8-MXFP。混元条目标明 Hy4-Flash，尚不能据此确认 12 月 24 日发布的 Hy4.1 flash 在同一环境受支持。",
+      "url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1",
+      "tags": [
+        "vllm-ascend",
+        "Qwen4",
+        "release-candidate",
+        "Ascend-950"
+      ],
+      "confidence": "self-reported",
+      "source": "vLLM Ascend · 候选版发布说明",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
     {
       "title": "vLLM-Ascend 0.32.0rc1 · 新模型适配与 950DT 支持边界",
       "org": "vLLM-Ascend 社区",

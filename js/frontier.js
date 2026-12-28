@@ -210,7 +210,7 @@
 
   async function loadPosts() {
     try {
-      const res = await fetch(root+'data/blog.json',{signal:AbortSignal.timeout(8000)});
+      const res = await fetch(root+'data/blog.json?v=20261228-news1',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
       if(!res.ok) throw Error('Catalog unavailable');
       partial=false;
       const catalog = await res.json();

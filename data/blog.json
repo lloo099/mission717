@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "note": "NPU Frontier Dispatch — periodic analysis of where RL, the open-weight frontier, and the Ascend stack are heading. Add a post: drop a markdown file in docs/blog/ and prepend an entry here.",
   "posts": [
+    {
+      "id": "dispatch-53-ai-inference",
+      "title": "Dispatch 53 · AI 动态｜每个 token 激活 12B，为什么 4 位权重要 110 GB？",
+      "subtitle": "12 月 24 至 28 日七条 AI 动态。算一算混元和百灵的权重占用，看看 vLLM 怎样压缩缓存、DeepSeek 如何查图，再用三组仿真实验辨别指令对机器人表现的影响。",
+      "date": "2026-12-28",
+      "tags": [
+        "AI 动态",
+        "Hy4.1 flash",
+        "Ling-3.3-flash",
+        "MoE",
+        "vLLM",
+        "DeepSeek",
+        "RSI-Galaxy",
+        "ETA-RL-27B"
+      ],
+      "file": "docs/blog/dispatch-53-ai-inference.md",
+      "read": "reads/dispatch-53-ai-inference.html"
+    },
     {
       "id": "dispatch-52-on-device-computer-use",
       "title": "Dispatch 52 · 端侧 Computer Use Agent：推理优化、强化学习与 RSI",

@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "title": "Ling-3.3-flash · 百万上下文中的图文核对",
+      "org": "蚂蚁百灵 · InclusionAI",
+      "year": "2026-12-26",
+      "category": "model-report",
+      "innovation": "百灵采用混合线性 MoE 架构，总参数 560B，每个 token 激活 25B。模型支持 1M token 上下文，可在多份文档间核对图表与正文。",
+      "summary": "团队按 MIT 许可开放权重。模型卡列出文本、图像和视频三种输入。截至 12 月 28 日，百灵平台托管接口仅接受文本和图片，测试视频理解需另选支持视频输入的部署方式。",
+      "analysis": "把同一张图表放在长文档的开头、中间和结尾，模型还能准确读出数值并找到对应脚注吗？固定问题与输出预算，逐步增加相似图表，分别统计数值、单位和引用页码的正确率。",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "tags": ["Ling-3.3-flash", "open-weights", "MoE", "multimodal", "long-context"],
+      "confidence": "self-reported",
+      "source": "蚂蚁百灵 · 官方模型卡与平台文档",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
+    {
+      "title": "Hy4.1 flash · 复用长上下文缓存的推测解码",
+      "org": "腾讯混元",
+      "year": "2026-12-24",
+      "category": "model-report",
+      "innovation": "主模型按 1∶3 交替使用稀疏注意力和滑动窗口注意力。内置的 0.85B 草稿模型 DFly2.1 复用主模型的 KV 缓存和稀疏索引，提前生成候选 token，交由主模型验证。",
+      "summary": "腾讯按 Tencent Hy License 开放常规版与 INT4 量化版权重。模型有 220B 总参数，每个 token 激活 12B，接受文本和图片输入，上下文最长为 1M token。",
+      "analysis": "输入越长，推测解码节省的时间越多吗？将输入长度设为 8K、32K 和 128K，每组分别启用和关闭 DFly2.1。固定硬件、精度、并发数和生成长度，记录候选 token 接受率、首 token 延迟、生成吞吐和峰值显存。",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "tags": ["Hy4.1 flash", "DFly2.1", "open-weights", "MoE", "speculative-decoding", "long-context"],
+      "confidence": "self-reported",
+      "source": "腾讯混元 · 官方权重与部署说明",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
     {
       "title": "Claude Opus 5.6 与 Sonnet 5.6 · 图表理解与前端开发",
       "org": "Anthropic",

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "trends": [
     {
       "title": "12 月观察：Agent 性能要拆开测模型、Harness 和环境",
@@ -39,6 +39,90 @@
     }
   ],
   "items": [
+    {
+      "title": "DeepSeek Harness v0.4.0-rc.1 · 会话检索与辅助模型分工",
+      "org": "DeepSeek",
+      "year": "2026-12-26",
+      "category": "framework",
+      "track": "industry",
+      "innovation": "编程助手可以检索历史会话中的正文和工具调用记录，也能为翻译、标题生成、时间线和自动审查分别指定辅助模型。",
+      "summary": "DeepSeek Harness 0.4.0 的首个候选版加入会话全文搜索，允许按任务配置辅助模型，并支持在同一工作区使用多个本地目录。",
+      "analysis": "重开一个中断的修复任务，比较开启和关闭检索时，助手能否找回上一次失败的测试及报错。固定主模型和工具权限，记录重复执行的命令数，再单独统计辅助模型的调用费用。",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "tags": [
+        "DeepSeek Harness",
+        "harness",
+        "coding-agent",
+        "tool-use"
+      ],
+      "confidence": "self-reported",
+      "source": "DeepSeek · GitHub 候选版发布说明（UTC）",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
+    {
+      "title": "OpenMOSS ETA-RL-27B · 机器人仿真成绩如何受提示词影响",
+      "org": "OpenMOSS",
+      "year": "2026-12-26",
+      "category": "evaluation",
+      "track": "academic",
+      "innovation": "团队以 Qwen3.8-27B 为基础，在 186 项仿真任务上用程序判定操作是否达标，依靠可验证奖励进行强化学习，训练过程未使用人工示范。",
+      "summary": "OpenMOSS 上传了 ETA-RL-27B 权重。团队在 438 项仿真任务中使用改写后的提示并提供验收标准，2,190 次试验成功 1,736 次（79.27%）。换回原始提示并隐藏验收标准后，成功率为 68.24%。",
+      "analysis": "保留改写后的提示、只隐藏验收标准时，成功率为 79.73%。这组固定随机种子的对照表明，任务描述的变化比展示验收标准更值得关注。上述数字仅反映仿真结果，实机操作需另行验证。",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "tags": [
+        "OpenMOSS",
+        "RLVR",
+        "robotics",
+        "evaluation"
+      ],
+      "confidence": "self-reported",
+      "source": "OpenMOSS · 模型卡 Full-Bench 438t 与对照实验（日期按权重上传）",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
+    {
+      "title": "DeepSeek Search API · 用局部截图查找图片来源",
+      "org": "DeepSeek",
+      "year": "2026-12-25",
+      "category": "infrastructure",
+      "track": "industry",
+      "innovation": "搜索接口新增以文搜图和以图搜图。上传图片时可圈定搜索区域，也可以补充文字描述。",
+      "summary": "DeepSeek Search API 开放图片搜索，结果同时包含图片和文字，计费标准与文本搜索相同。研究助手可以只用论文插图的一部分发起检索。",
+      "analysis": "选一批已知出处的芯片架构图，分别用图注、整图和局部截图检索。比较前五条结果中命中原始论文或厂商文档的比例，把转载同一张图的页面单独统计。",
+      "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+      "tags": [
+        "DeepSeek",
+        "API",
+        "tool-use",
+        "deep-research"
+      ],
+      "confidence": "self-reported",
+      "source": "DeepSeek · 官方 API 更新日志",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
+    {
+      "title": "RSI-Galaxy · 训练智能体时，哪些任务值得换流程重试？",
+      "org": "KlingAI Research 等",
+      "year": "2026-12-24",
+      "category": "paper",
+      "track": "academic",
+      "innovation": "把执行主循环固定下来，按任务调整提示、规划、工具、记忆和上下文压缩，再用通过验证的轨迹做监督微调。",
+      "summary": "作者使用 Qwen3.6-27B，在 MCPMark、AutomationBench 和 SkillsBench 各自的原生环境中评估。三项平均成绩为 64.93，固定流程重试四次的训练方案为 56.55。结果来自预印本，尚未独立复测。",
+      "analysis": "先把固定流程连续四次都失败的任务单列。给两组相同的工具调用和推理预算，比较更换流程后能新增多少可靠轨迹，再用没参与过数据收集的任务检验微调效果。",
+      "url": "https://arxiv.org/abs/2612.41368",
+      "tags": [
+        "RSI-Galaxy",
+        "harness",
+        "SFT",
+        "agents"
+      ],
+      "confidence": "self-reported",
+      "source": "arXiv · 2612.41368v1",
+      "verified": "2026-12-28",
+      "timelineSummary": true
+    },
     {
       "title": "MiniMax Code vs. DeepSeek Harness · 厂商同模型自测",
       "org": "MiniMax Code",

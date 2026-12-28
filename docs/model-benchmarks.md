@@ -6,8 +6,10 @@ curated, dated snapshot, not a live or exhaustive global leaderboard.
 ## Evidence boundaries
 
 - The default at `research.html#overview/models` uses Artificial Analysis v5.1.1
-  with one configuration per model. The v5.0.2 and v5.0.1 snapshots remain
-  available as separate selections.
+  with one configuration per model. The December 24 v5.1.1 snapshot and the
+  v5.0.2 and v5.0.1 snapshots remain available as separate selections.
+  The December 28 update adds Ling 3.3 Flash. AA task durations may change
+  with endpoint speed even if scores and costs are unchanged.
 - Link to a specific group with `#overview/models/<metric-id>`. The
   `gpt-6-3-astra` group compares six reasoning settings of one model.
   An independent index may include per-task averages on every row. Pair

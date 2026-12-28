@@ -25,7 +25,7 @@ const DEFAULT_DESC = metaDesc ? metaDesc.content : "";
 
 /* ---------- data loading ---------- */
 async function loadJSON(url, { timeoutMs = 10000, attempts = 2 } = {}) {
-  const revision = ["data/compare.json", "data/modeling.json"].includes(url) ? "20261224-models1" : "20261113-loadfix";
+  const revision = ["data/compare.json", "data/modeling.json", "data/ascend.json", "data/agentic.json", "data/blog.json"].includes(url) ? "20261228-news1" : "20261113-loadfix";
   const versioned = url + (url.includes("?") ? "&" : "?") + "v=" + revision;
   for (let attempt = 0; attempt < attempts; attempt++) {
     const controller = new AbortController();
@@ -239,7 +239,7 @@ async function wireBlog() {
   // Diagram source lives in data/blog-map.mmd and renders through the shared mermaid pipeline
   // (placeholder / fallback / theme re-render all come for free). Rendered lazily on first open.
   const MAP_CLUSTERS = [
-    ["系统与综述", ["survey-2026-h1-architecture", "dispatch-02-rollout-bottleneck", "dispatch-08-agentic-rl", "dispatch-10-radixattention", "dispatch-11-vllm-vs-sglang", "dispatch-23-agentic-rl-problem-map", "dispatch-25-efficiency-aware-agent-rl", "dispatch-26-inference-efficiency-map", "dispatch-27-low-bit-training", "dispatch-35-frontier-scan", "dispatch-36-frontier-mechanisms", "dispatch-37-rsi-continual-learning", "dispatch-38-distillation-vs-rl", "dispatch-39-gpt6-fable51", "dispatch-40-gpt6-benchmarks", "dispatch-43-self-evolving-agents", "dispatch-44-industry-self-evolution", "dispatch-45-ad-vla-l4", "dispatch-50-agent-rsi", "dispatch-51-hardware-aware-mobile-agents", "dispatch-52-on-device-computer-use"]],
+    ["系统与综述", ["survey-2026-h1-architecture", "dispatch-02-rollout-bottleneck", "dispatch-08-agentic-rl", "dispatch-10-radixattention", "dispatch-11-vllm-vs-sglang", "dispatch-23-agentic-rl-problem-map", "dispatch-25-efficiency-aware-agent-rl", "dispatch-26-inference-efficiency-map", "dispatch-27-low-bit-training", "dispatch-35-frontier-scan", "dispatch-36-frontier-mechanisms", "dispatch-37-rsi-continual-learning", "dispatch-38-distillation-vs-rl", "dispatch-39-gpt6-fable51", "dispatch-40-gpt6-benchmarks", "dispatch-43-self-evolving-agents", "dispatch-44-industry-self-evolution", "dispatch-45-ad-vla-l4", "dispatch-50-agent-rsi", "dispatch-51-hardware-aware-mobile-agents", "dispatch-52-on-device-computer-use", "dispatch-53-ai-inference"]],
     ["模型与架构", ["dispatch-01-seed-2-1", "dispatch-04-minimax-msa", "dispatch-05-deepseek-v4", "dispatch-42-deepseek-v41-flash", "dispatch-06-glm-5-2", "dispatch-07-mimo-v2-5", "dispatch-15-dspark", "dispatch-16-deepseek-v4-agent", "dispatch-21-longcat-2", "dispatch-24-kimi-k3", "dispatch-28-native-multimodal", "dispatch-34-glm-5-3"]],
     ["SWE 与训练数据", ["dispatch-12-swe-agents", "dispatch-14-scaleswe", "dispatch-17-denovoswe", "dispatch-30-agent-eval"]],
     ["RL 框架", ["dispatch-09-radixark-miles", "dispatch-18-prime-rl-vs-skyrl", "dispatch-19-slime", "dispatch-22-deepswe-rllm", "dispatch-29-deepseek-harness", "dispatch-31-olmo3", "dispatch-32-mindspeed-rl", "dispatch-33-verl", "dispatch-41-prime-agent", "dispatch-46-dsec-mimo-rl-infra"]],
@@ -267,7 +267,7 @@ async function wireBlog() {
     if (!mapEl.open || mapLoaded) return;
     mapLoaded = true;
     try {
-      const res = await fetch("data/blog-map.mmd", { cache: "no-cache" });
+      const res = await fetch("data/blog-map.mmd?v=20261228-news1", { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
       mapEl.querySelector(".mermaid").textContent = await res.text();
       renderMermaidIn(mapEl);
@@ -334,10 +334,14 @@ async function wireBlog() {
         + postNav
         + `<a class="blog-back foot" href="#blog">← 研究通讯</a>`;
       buildBlogLayout(post);
-      if (id === "dispatch-50-agent-rsi" || id === "dispatch-51-hardware-aware-mobile-agents") {
+      const interactives = {
+        "dispatch-50-agent-rsi": () => import("./dispatch-50.mjs"),
+        "dispatch-51-hardware-aware-mobile-agents": () => import("./dispatch-51.mjs"),
+        "dispatch-53-ai-inference": () => import("./dispatch-53.mjs"),
+      };
+      if (Object.hasOwn(interactives, id)) {
         const prose = post.querySelector(".blog-prose");
-        const diagrams = id === "dispatch-50-agent-rsi" ? import("./dispatch-50.mjs") : import("./dispatch-51.mjs");
-        diagrams.then(({ mountDiagrams }) => mountDiagrams(prose))
+        interactives[id]().then(({ mountDiagrams }) => mountDiagrams(prose))
           .catch(error => console.warn("Dispatch diagrams unavailable", error));
       }
       renderMermaidIn(post);
